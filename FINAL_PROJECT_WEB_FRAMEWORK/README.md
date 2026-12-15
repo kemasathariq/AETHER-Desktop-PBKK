@@ -9,10 +9,26 @@ Aplikasi web Laravel yang menggabungkan **AETHER** (tindak lanjut insiden manufa
 | Framework | Laravel 13 (PHP 8.3 atau lebih baru) |
 | Frontend | HTML, CSS, Bootstrap 5.3, JavaScript (Chart.js), responsif desktop dan mobile |
 | Database | PostgreSQL di Supabase (lihat catatan di bawah) |
-| Hosting | Vercel (runtime komunitas `vercel-php`) |
+| Hosting | Vercel (runtime komunitas `vercel-php`), https://aether-inventory-pbkk.vercel.app |
 | Kode sumber | `01_SOURCE_CODE/aplikasi-web/` |
 
 > **Catatan jujur tentang database.** Poster tugas menulis MySQL. Tim memilih Supabase, yang menjalankan PostgreSQL. Laravel mendukung keduanya dengan kode yang sama, tetapi pilihan ini perlu disetujui dosen. Jika dosen mewajibkan MySQL, ganti `DB_CONNECTION=mysql` dan isi kredensial MySQL, lalu jalankan `php artisan migrate --seed`. Migrasi ditulis dengan Schema Builder Laravel sehingga tidak bergantung pada satu DBMS.
+
+## Tautan
+
+| Keterangan | Tautan |
+|---|---|
+| Aplikasi (produksi, Vercel) | https://aether-inventory-pbkk.vercel.app |
+| Halaman login | https://aether-inventory-pbkk.vercel.app/login |
+| Repositori GitHub | https://github.com/kemasathariq/AETHER-Desktop-PBKK |
+| Folder pengumpulan di GitHub | https://github.com/kemasathariq/AETHER-Desktop-PBKK/tree/main/FINAL_PROJECT_WEB_FRAMEWORK |
+| Kode aplikasi Laravel | https://github.com/kemasathariq/AETHER-Desktop-PBKK/tree/main/FINAL_PROJECT_WEB_FRAMEWORK/01_SOURCE_CODE/aplikasi-web |
+| Dashboard Vercel (perlu login pemilik) | https://vercel.com/kemasathariqs-projects/aether-inventory-pbkk |
+| Dashboard Supabase (perlu login pemilik) | https://supabase.com/dashboard/project/rilrjhtcdwxhpfjgsrfp |
+| Proyek Supabase | `aether-inventory-pbkk`, ref `rilrjhtcdwxhpfjgsrfp`, region ap-southeast-1 |
+| Video demo | (diisi tim setelah diunggah) |
+
+Akun demo (admin, staff, viewer) menggunakan email `admin@aether.test`, `staff@aether.test` dan `viewer@aether.test`. Password akun di situs produksi tidak dicantumkan di repositori dan diberikan tim secara terpisah.
 
 ## Fitur
 
@@ -67,7 +83,7 @@ php artisan test
 
 ```
 DB_CONNECTION=pgsql
-DB_HOST=aws-0-<region>.pooler.supabase.com
+DB_HOST=aws-<n>-<region>.pooler.supabase.com   # salin persis dari Supabase, tombol Connect
 DB_PORT=6543
 DB_DATABASE=postgres
 DB_USERNAME=postgres.<project-ref>
@@ -83,8 +99,13 @@ Tabel Supabase memakai Row Level Security tanpa policy, sehingga REST API Supaba
 Konfigurasi ada di `01_SOURCE_CODE/aplikasi-web/vercel.json` dan `api/index.php`.
 
 1. Import repositori GitHub di Vercel, set **Root Directory** ke `FINAL_PROJECT_WEB_FRAMEWORK/01_SOURCE_CODE/aplikasi-web`, framework preset **Other**.
-2. Tambahkan Environment Variables (Production): `APP_KEY` (hasil `php artisan key:generate --show`), `APP_URL`, `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`. Variabel lain sudah ada di `vercel.json`.
-3. Deploy. Setiap push ke branch produksi memperbarui situs.
+2. Di Settings, General, isi:
+   - **Build Command**: `npm run build && rm -rf static_out && mkdir static_out && cp -r public/. static_out/ && rm -f static_out/index.php static_out/.htaccess`
+   - **Output Directory**: `static_out`
+
+   Alasannya: jika Output Directory diisi `public`, Vercel menyajikan `public/index.php` sebagai file statis sehingga alamat `/` terunduh sebagai file. Folder `static_out` berisi aset (CSS, JS, gambar) tanpa `index.php`, sehingga `/` diteruskan ke Laravel lewat `api/index.php`.
+3. Tambahkan Environment Variables (Production dan Preview): `APP_KEY` (hasil `php artisan key:generate --show`), `APP_URL` (https://aether-inventory-pbkk.vercel.app), `DB_HOST`, `DB_PORT` (6543), `DB_DATABASE` (postgres), `DB_USERNAME` (`postgres.<project-ref>`), `DB_PASSWORD`. Variabel lain sudah ada di `vercel.json`. Tandai `APP_KEY` dan `DB_PASSWORD` sebagai Sensitive.
+4. Deploy. Setiap push ke branch `main` memperbarui situs.
 
 Batasan: runtime `vercel-php` dikelola komunitas (https://github.com/vercel-community/php), bukan produk resmi Vercel. File sistem Vercel hanya dapat ditulis di `/tmp`, jadi sesi memakai cookie dan cache memakai memori.
 
