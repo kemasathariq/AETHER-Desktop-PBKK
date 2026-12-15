@@ -3,6 +3,8 @@
 Windows desktop application (WPF, C#, SQLite) for reviewing manufacturing incident data and following up on actions. Built for the PBKK midterm project from the
 approved PRD (`docs/PRD.md`) and the CALIBER 2026 Case 2 data (`references/`).
 
+> **Web final project.** This repository also contains the PBKK Final Project Web Framework deliverable, a Laravel web app that combines AETHER with an inventory module (INVENTORYKU). It lives in [`FINAL_PROJECT_WEB_FRAMEWORK/`](FINAL_PROJECT_WEB_FRAMEWORK/README.md) and is separate from the WPF desktop app described below.
+
 ## 1. Purpose and features
 
 Five screens in one window with a sidebar:

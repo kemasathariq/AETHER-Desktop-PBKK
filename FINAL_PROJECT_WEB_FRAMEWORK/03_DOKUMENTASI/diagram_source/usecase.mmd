@@ -1,0 +1,29 @@
+flowchart LR
+    V([Viewer])
+    S([Staff])
+    A([Admin])
+    S -. mewarisi hak .-> V
+    A -. mewarisi hak .-> S
+    subgraph SYS["Sistem AETHER Inventory"]
+        direction TB
+        U1(Register dan Login)
+        U2(Melihat Dashboard)
+        U3(Melihat Insiden, Aset, Barang, Transaksi)
+        U4(Melihat Laporan dan Ekspor CSV)
+        U5(Kelola Insiden)
+        U6(Kelola Aksi Tindak Lanjut)
+        U7(Kelola Barang dan Kategori)
+        U8(Kelola Aset)
+        U9(Catat Stok Masuk dan Keluar)
+        U10(Kelola Pengguna dan Role)
+    end
+    V --- U1
+    V --- U2
+    V --- U3
+    V --- U4
+    S --- U5
+    S --- U6
+    S --- U7
+    S --- U8
+    S --- U9
+    A --- U10

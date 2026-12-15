@@ -1,0 +1,20 @@
+flowchart TD
+    A([Mulai]) --> B[Staff login]
+    B --> C{Login valid?}
+    C -- Tidak --> B
+    C -- Ya --> D[Buka detail insiden]
+    D --> E[Klik Issue part]
+    E --> F[Pilih barang, jumlah, tanggal]
+    F --> G{Validasi input lolos?}
+    G -- Tidak --> H[Tampilkan pesan kesalahan] --> F
+    G -- Ya --> I{Jumlah lebih besar dari stok?}
+    I -- Ya --> J[Tolak: stok tidak cukup] --> F
+    I -- Tidak --> K[Mulai transaksi database]
+    K --> L[Kurangi stok barang]
+    L --> M[Simpan catatan transaksi terkait insiden]
+    M --> N[Commit transaksi]
+    N --> O[Tampilkan pesan sukses]
+    O --> P{Stok kurang dari atau sama dengan minimum?}
+    P -- Ya --> Q[Barang muncul di daftar Low stock dashboard]
+    P -- Tidak --> R([Selesai])
+    Q --> R
