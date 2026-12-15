@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+database/database.sqlite
+node_modules
+tests
+storage/logs
+storage/framework/views/*.php

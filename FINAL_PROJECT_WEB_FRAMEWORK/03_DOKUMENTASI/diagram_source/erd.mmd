@@ -1,0 +1,70 @@
+erDiagram
+    USERS ||--o{ INCIDENTS : "melaporkan"
+    USERS ||--o{ STOCK_TRANSACTIONS : "mencatat"
+    CATEGORIES ||--o{ ITEMS : "mengelompokkan"
+    ITEMS ||--o{ STOCK_TRANSACTIONS : "memiliki"
+    ASSETS ||--o{ INCIDENTS : "terkait"
+    INCIDENTS ||--o{ ACTIONS : "memiliki"
+    INCIDENTS ||--o{ STOCK_TRANSACTIONS : "menggunakan suku cadang"
+
+    USERS {
+        bigint id PK
+        string name
+        string email UK
+        string password
+        string role "admin, staff, viewer"
+    }
+    CATEGORIES {
+        bigint id PK
+        string name UK
+        text description
+    }
+    ITEMS {
+        bigint id PK
+        string sku UK
+        string name
+        bigint category_id FK
+        string unit
+        int stock
+        int min_stock
+        decimal unit_price
+        string location
+    }
+    ASSETS {
+        bigint id PK
+        string tag UK
+        string name
+        string type
+        string plant_unit
+        string criticality
+    }
+    INCIDENTS {
+        bigint id PK
+        int source_serial_no UK
+        string plant
+        string tag_number
+        bigint asset_id FK
+        bigint user_id FK
+        string title
+        string status
+        date occurred_on
+        decimal downtime_hours
+        decimal actual_loss_kusd
+    }
+    STOCK_TRANSACTIONS {
+        bigint id PK
+        bigint item_id FK
+        bigint incident_id FK
+        bigint user_id FK
+        string type "in atau out"
+        int quantity
+        date trans_date
+    }
+    ACTIONS {
+        bigint id PK
+        bigint incident_id FK
+        string description
+        string owner
+        date target_date
+        string status "Open, In Progress, Closed"
+    }
