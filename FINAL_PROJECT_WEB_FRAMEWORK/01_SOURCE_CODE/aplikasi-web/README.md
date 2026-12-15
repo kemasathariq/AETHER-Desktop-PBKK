@@ -1,5 +1,7 @@
 # AETHER Inventory (aplikasi Laravel)
 
+Situs produksi: https://aether-inventory-pbkk.vercel.app
+
 Petunjuk lengkap menjalankan, memakai Supabase dan deploy ke Vercel ada di `../../README.md`.
 
 Ringkas:
